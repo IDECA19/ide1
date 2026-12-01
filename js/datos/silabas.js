@@ -97,11 +97,11 @@ LE.datos = LE.datos || {};
       id: 'b', titulo: 'B / V + vocales', tituloZh: 'Familia B / V',
       nota: 'b y v suenan igual.',
       silabas: [
-        S('ba', 'ba', '\u5DF4', false, 'báh'),
-        S('be', 'be', '\u8D1D', false, 'béh'),
-        S('bi', 'bi', '\u6BD4', false, 'bíh'),
-        S('bo', 'bo', '\u6CE2', false, 'bóh'),
-        S('bu', 'bu', '\u5E03', false, 'búh')
+        S('ba', 'ba', '\u5DF4', false, 'ba'),
+        S('be', 'be', '\u8D1D', false, 'be'),
+        S('bi', 'bi', '\u6BD4', false, 'bi'),
+        S('bo', 'bo', '\u6CE2', false, 'bo'),
+        S('bu', 'bu', '\u5E03', false, 'bu')
       ]
     },
     {
@@ -164,10 +164,10 @@ LE.datos = LE.datos || {};
       nota: 'll y y suenan igual (yeismo).',
       silabas: [
         S('lla / ya', 'ya', '\u4E9A', false, 'ya'),
-        S('lle / ye', 'ye', '\u8036', false, 'yé'),
-        S('lli / yi', 'yi', '\u4F0A', false, 'yí'),
-        S('llo / yo', 'yo', '\u54DF', false, 'yóh'),
-        S('llu / yu', 'yu', '\u4F18', false, 'yúh')
+        S('lle / ye', 'ye', '\u8036', false, 'ye'),
+        S('lli / yi', 'yi', '\u4F0A', false, 'yi'),
+        S('llo / yo', 'yo', '\u54DF', false, 'yo'),
+        S('llu / yu', 'yu', '\u4F18', false, 'yu')
       ]
     },
     {
