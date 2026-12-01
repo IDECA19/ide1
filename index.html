@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mi primer libro de espanol - Mi primer libro de espanol</title>
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+
+  <!-- ============================================================
+       BLOQUE 1: ENCABEZADO / TITULO BILINGUE
+       ============================================================ -->
+  <header class="cabecera">
+    <div class="cabecera-texto">
+      <h1>Mi primer libro de espanol</h1>
+      <p class="subtitulo">Mi primer libro de espanol &middot; Entrada de fonetica (apoyo en chino)</p>
+    </div>
+    <div class="cabecera-marca">LAN26</div>
+  </header>
+
+  <!-- ============================================================
+       BLOQUE 2: BARRA DE HERRAMIENTAS
+       Control de voz, velocidad, tamano de letra y ayudas visuales
+       ============================================================ -->
+  <section class="barra" aria-label="Herramientas de lectura">
+    <div class="barra-grupo">
+      <label for="selVoz">Voz</label>
+      <select id="selVoz"></select>
+    </div>
+
+    <div class="barra-grupo">
+      <label for="selVelocidad">Velocidad</label>
+      <select id="selVelocidad">
+        <option value="0.5">Muy lenta</option>
+        <option value="0.65" selected>Lenta</option>
+        <option value="0.85">Normal</option>
+        <option value="1">Rapida</option>
+      </select>
+    </div>
+
+    <div class="barra-grupo">
+      <span class="etiqueta">Letra</span>
+      <button type="button" class="btn-mini" id="btnMenos" aria-label="Reducir letra">A-</button>
+      <button type="button" class="btn-mini" id="btnMas" aria-label="Aumentar letra">A+</button>
+    </div>
+
+    <div class="barra-grupo">
+      <span class="etiqueta">Ayudas</span>
+      <button type="button" class="btn-mini btn-toggle" id="btnPinyin">Pinyin</button>
+      <button type="button" class="btn-mini btn-toggle" id="btnHanzi">Hanzi</button>
+    </div>
+
+    <div class="barra-grupo">
+      <button type="button" class="btn-mini" id="btnImprimir">Imprimir</button>
+      <button type="button" class="btn-mini" id="btnReiniciar">Borrar progreso</button>
+    </div>
+  </section>
+
+  <!-- Aviso si el equipo no tiene voces en espanol instaladas -->
+  <div id="avisoVoz" class="aviso oculto" role="status"></div>
+
+  <!-- ============================================================
+       BLOQUE 3: NAVEGACION POR PAGINAS DEL LIBRO
+       ============================================================ -->
+  <nav class="nav" id="nav" aria-label="Secciones del libro"></nav>
+
+  <!-- ============================================================
+       BLOQUE 4: HOJA DEL LIBRO (contenido dinamico)
+       ============================================================ -->
+  <main class="hoja" id="libro" tabindex="-1"></main>
+
+  <!-- ============================================================
+       BLOQUE 5: PAGINACION ANTERIOR / SIGUIENTE
+       ============================================================ -->
+  <section class="paginacion">
+    <button type="button" class="btn-nav" id="btnAnterior">&#9664; Anterior</button>
+    <span class="contador" id="contadorPagina">1 / 8</span>
+    <button type="button" class="btn-nav" id="btnSiguiente">Siguiente &#9654;</button>
+  </section>
+
+  <!-- ============================================================
+       BLOQUE 6: PIE DE PAGINA INSTITUCIONAL
+       ============================================================ -->
+  <footer class="pie">
+    <p class="pie-progreso" id="pieProgreso">Elementos aprendidos: 0</p>
+    <p>&copy; LAN26 2025-2030 CARACAS-VENEZUELA. Todos los derechos reservados.</p>
+  </footer>
+
+  <!-- ============================================================
+       BLOQUE 7: CARGA DE SCRIPTS (orden estricto por dependencias)
+       Se usan scripts clasicos para permitir apertura con file://
+       ============================================================ -->
+  <script src="js/nucleo/util.js"></script>
+  <script src="js/nucleo/estado.js"></script>
+  <script src="js/nucleo/pronunciacion_pro.js"></script>
+  <script src="js/nucleo/audio.js"></script>
+  <script src="js/datos/letras.js"></script>
+  <script src="js/datos/silabas.js"></script>
+  <script src="js/datos/palabras.js"></script>
+  <script src="js/vistas/vistas.js"></script>
+  <script src="js/vistas/practica.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

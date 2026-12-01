@@ -1,0 +1,284 @@
+/* leer-espanol-zh/css/estilos.css */
+
+/* ============================================================
+   BLOQUE 1: VARIABLES Y BASE TIPOGRAFICA
+   Paleta solida, sin sombras, apta para impresion
+   ============================================================ */
+:root {
+  --papel:        #FFFDF4;
+  --tinta:        #23262B;
+  --tinta-suave:  #5A6069;
+  --rojo:         #D64545;
+  --azul:         #2E6F9E;
+  --verde:        #3E8E5A;
+  --amarillo:     #F2C14E;
+  --lila:         #7A5EA8;
+  --borde:        #D8D2C2;
+  --escala:       1;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: #EFEADF;
+  color: var(--tinta);
+  font-family: "Segoe UI", "Microsoft YaHei", "PingFang SC", Arial, sans-serif;
+}
+
+body { padding: 12px; }
+
+/* ============================================================
+   BLOQUE 2: CABECERA
+   ============================================================ */
+.cabecera {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  background: var(--azul);
+  color: #FFFFFF;
+  border: 3px solid var(--tinta);
+  padding: 10px 16px;
+}
+.cabecera h1 { margin: 0; font-size: 1.5rem; }
+.subtitulo { margin: 4px 0 0; font-size: 0.95rem; }
+.cabecera-marca {
+  font-weight: 700;
+  font-size: 1.3rem;
+  border: 3px solid #FFFFFF;
+  padding: 6px 10px;
+}
+
+/* ============================================================
+   BLOQUE 3: BARRA DE HERRAMIENTAS
+   ============================================================ */
+.barra {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  align-items: center;
+  background: var(--papel);
+  border: 3px solid var(--tinta);
+  border-top: none;
+  padding: 10px 14px;
+}
+.barra-grupo { display: flex; align-items: center; gap: 6px; }
+.barra label, .etiqueta { font-size: 0.85rem; font-weight: 700; color: var(--tinta-suave); }
+select {
+  font-size: 0.9rem;
+  padding: 5px;
+  border: 2px solid var(--borde);
+  background: #FFFFFF;
+  color: var(--tinta);
+  max-width: 230px;
+}
+.btn-mini {
+  font-size: 0.85rem;
+  font-weight: 700;
+  padding: 6px 10px;
+  border: 2px solid var(--tinta);
+  background: #FFFFFF;
+  color: var(--tinta);
+  cursor: pointer;
+}
+.btn-mini:hover { background: var(--amarillo); }
+.btn-toggle.activo { background: var(--verde); color: #FFFFFF; }
+
+.aviso {
+  background: var(--amarillo);
+  border: 3px solid var(--tinta);
+  border-top: none;
+  padding: 10px 14px;
+  font-size: 0.9rem;
+}
+.oculto { display: none; }
+
+/* ============================================================
+   BLOQUE 4: NAVEGACION
+   ============================================================ */
+.nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 12px 0;
+}
+.nav button {
+  font-size: 0.9rem;
+  font-weight: 700;
+  padding: 8px 12px;
+  border: 3px solid var(--tinta);
+  background: #FFFFFF;
+  cursor: pointer;
+  line-height: 1.2;
+  text-align: left;
+}
+.nav button small { display: block; font-weight: 400; font-size: 0.75rem; }
+.nav button.activa { background: var(--rojo); color: #FFFFFF; }
+.nav button.visitada::after { content: " \2713"; color: var(--verde); }
+.nav button.activa.visitada::after { color: #FFFFFF; }
+
+/* ============================================================
+   BLOQUE 5: HOJA DEL LIBRO
+   ============================================================ */
+.hoja {
+  background: var(--papel);
+  border: 4px solid var(--tinta);
+  padding: 22px;
+  min-height: 60vh;
+  font-size: calc(1rem * var(--escala));
+}
+.hoja h2 {
+  margin: 0 0 4px;
+  font-size: calc(1.8rem * var(--escala));
+  color: var(--rojo);
+}
+.hoja h2 small { display: block; font-size: calc(1rem * var(--escala)); color: var(--tinta-suave); font-weight: 400; }
+.hoja h3 {
+  margin: 26px 0 10px;
+  font-size: calc(1.25rem * var(--escala));
+  border-bottom: 3px solid var(--amarillo);
+  padding-bottom: 4px;
+}
+.nota-libro {
+  background: #FFFFFF;
+  border-left: 8px solid var(--azul);
+  padding: 10px 14px;
+  margin: 14px 0;
+  font-size: calc(0.95rem * var(--escala));
+  line-height: 1.6;
+}
+.zh { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; }
+.py { color: var(--lila); font-weight: 700; }
+.sin-pinyin .py { display: none; }
+.sin-hanzi .hanzi { display: none; }
+
+/* ============================================================
+   BLOQUE 6: REJILLAS Y TARJETAS DIDACTICAS
+   ============================================================ */
+.rejilla {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 12px;
+}
+.rejilla-silabas { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); }
+
+.tarjeta {
+  background: #FFFFFF;
+  border: 3px solid var(--borde);
+  padding: 12px;
+  text-align: center;
+}
+.tarjeta.aprendida { border-color: var(--verde); background: #F1F8F2; }
+
+.grafema {
+  font-size: calc(3.2rem * var(--escala));
+  font-weight: 700;
+  line-height: 1.1;
+  color: var(--azul);
+}
+.grafema.vocal { color: var(--rojo); }
+.grafema.silaba { font-size: calc(2.2rem * var(--escala)); color: var(--verde); }
+.grafema.palabra { font-size: calc(1.7rem * var(--escala)); color: var(--tinta); }
+
+.detalle { font-size: calc(0.9rem * var(--escala)); line-height: 1.5; margin: 6px 0; }
+.hanzi { font-size: calc(1.5rem * var(--escala)); font-weight: 700; }
+.dibujo { font-size: calc(2.2rem * var(--escala)); line-height: 1; }
+.ejemplo { font-size: calc(0.95rem * var(--escala)); color: var(--tinta-suave); }
+.ipa { font-size: calc(0.85rem * var(--escala)); color: var(--tinta-suave); }
+
+/* ============================================================
+   BLOQUE 7: BOTONES DE AUDIO Y APRENDIZAJE
+   ============================================================ */
+.acciones { display: flex; gap: 6px; justify-content: center; flex-wrap: wrap; margin-top: 8px; }
+.btn-sonido, .btn-aprender, .btn-zh {
+  font-size: calc(0.85rem * var(--escala));
+  font-weight: 700;
+  padding: 6px 10px;
+  border: 2px solid var(--tinta);
+  background: var(--amarillo);
+  cursor: pointer;
+}
+.btn-zh { background: #FFFFFF; }
+.btn-aprender { background: #FFFFFF; }
+.btn-aprender.activo { background: var(--verde); color: #FFFFFF; }
+.btn-sonido.hablando { background: var(--rojo); color: #FFFFFF; }
+
+/* ============================================================
+   BLOQUE 8: FRASES Y LECTURA
+   ============================================================ */
+.linea {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  background: #FFFFFF;
+  border: 3px solid var(--borde);
+  padding: 10px 12px;
+  margin-bottom: 10px;
+}
+.linea-cuerpo { flex: 1; }
+.linea-es { font-size: calc(1.5rem * var(--escala)); font-weight: 700; }
+.linea-zh { font-size: calc(1.05rem * var(--escala)); color: var(--tinta-suave); }
+.cuento { background: #FFFFFF; border: 4px dashed var(--azul); padding: 16px; }
+.cuento p.es { font-size: calc(1.7rem * var(--escala)); margin: 8px 0 2px; font-weight: 700; }
+.cuento p.zh2 { font-size: calc(1rem * var(--escala)); margin: 0 0 12px; color: var(--tinta-suave); }
+
+/* ============================================================
+   BLOQUE 9: PORTADA Y PRACTICA
+   ============================================================ */
+.portada { text-align: center; }
+.portada .titulo-grande { font-size: calc(2.6rem * var(--escala)); color: var(--rojo); font-weight: 700; }
+.lista-pasos { text-align: left; max-width: 780px; margin: 0 auto; line-height: 1.8; }
+
+.practica-caja { background: #FFFFFF; border: 4px solid var(--azul); padding: 18px; text-align: center; }
+.practica-pregunta { font-size: calc(1.4rem * var(--escala)); font-weight: 700; margin-bottom: 12px; }
+.opciones { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 10px; margin-top: 14px; }
+.opcion {
+  font-size: calc(1.5rem * var(--escala));
+  font-weight: 700;
+  padding: 16px 8px;
+  border: 3px solid var(--tinta);
+  background: var(--papel);
+  cursor: pointer;
+}
+.opcion.bien { background: var(--verde); color: #FFFFFF; }
+.opcion.mal  { background: var(--rojo); color: #FFFFFF; }
+.marcador { font-size: calc(1rem * var(--escala)); font-weight: 700; margin-top: 14px; }
+
+/* ============================================================
+   BLOQUE 10: PAGINACION Y PIE
+   ============================================================ */
+.paginacion { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 12px 0; }
+.btn-nav {
+  font-size: 1rem;
+  font-weight: 700;
+  padding: 10px 16px;
+  border: 3px solid var(--tinta);
+  background: var(--amarillo);
+  cursor: pointer;
+}
+.btn-nav:disabled { background: #E2DED2; color: #9A958A; cursor: not-allowed; }
+.contador { font-weight: 700; }
+
+.pie { text-align: center; font-size: 0.82rem; color: var(--tinta-suave); padding: 10px 0 4px; }
+.pie-progreso { font-weight: 700; color: var(--verde); margin: 0 0 4px; }
+
+/* ============================================================
+   BLOQUE 11: IMPRESION (solo la hoja del libro)
+   ============================================================ */
+@media print {
+  body { background: #FFFFFF; padding: 0; }
+  .barra, .nav, .paginacion, .aviso, .acciones, .cabecera-marca { display: none !important; }
+  .hoja { border: none; padding: 0; }
+  .tarjeta, .linea, .cuento { page-break-inside: avoid; }
+}
+
+/* ============================================================
+   BLOQUE 12: AJUSTES PARA PANTALLAS PEQUENAS
+   ============================================================ */
+@media (max-width: 640px) {
+  .cabecera { flex-direction: column; align-items: flex-start; }
+  .rejilla { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
+  .linea { flex-direction: column; }
+}
