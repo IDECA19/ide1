@@ -97,11 +97,11 @@ LE.datos = LE.datos || {};
       id: 'b', titulo: 'B / V + vocales', tituloZh: 'Familia B / V',
       nota: 'b y v suenan igual.',
       silabas: [
-        S('ba', 'ba', '\u5DF4', false, 'ba'),
-        S('be', 'be', '\u8D1D', false, 'be'),
-        S('bi', 'bi', '\u6BD4', false, 'bi'),
-        S('bo', 'bo', '\u6CE2', false, 'bo'),
-        S('bu', 'bu', '\u5E03', false, 'bu')
+        S('ba', 'ba', '\u5DF4', false, 'bah'),
+        S('be', 'be', '\u8D1D', false, 'beh'),
+        S('bi', 'bi', '\u6BD4', false, 'bíh'),
+        S('bo', 'bo', '\u6CE2', false, 'bóh'),
+        S('bu', 'bu', '\u5E03', false, 'búh')
       ]
     },
     {
@@ -236,7 +236,7 @@ LE.datos = LE.datos || {};
         S('ui', 'u + i', '\u5A01', false, 'huih.'),
         S('uo', 'u + o', '\u7A9D', false, 'huoh.'),
         S('iu', 'i + u', '(union)', false, 'hiuh.'),
-        S('ou', 'ou', '\u6B27', false, 'houh.')
+        S('ou', 'ou', '\u6B27', false, 'ouh.')
       ]
     },
     {
